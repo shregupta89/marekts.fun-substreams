@@ -373,3 +373,46 @@ fn map_trading_data(blk: eth::Block) -> Result<contract::TradingData, substreams
     Ok(trading_data)
 }
 
+use substreams_database_change::pb::database::DatabaseChanges;
+use substreams_database_change::tables::Tables;
+use substreams::errors::Error;
+
+// #[substreams::handlers::map]
+// pub fn db_out(
+//     trading_data: contract::TradingData,  // Use your existing trading_data for now
+// ) -> Result<DatabaseChanges, Error> {
+//     let mut tables = Tables::new();
+
+//     // Insert trading data into trades table
+//     tables
+//         .create_row("blocks", trading_data.block_number.to_string())
+//         .set("block_number", trading_data.block_number)
+//         .set("block_timestamp", trading_data.block_timestamp.as_ref().unwrap().seconds)
+//         .set("total_volume", &trading_data.total_volume);
+
+//     // For each trade in your trading data (you'll need to iterate through actual trades)
+//     // This is pseudocode - adapt based on your actual TradingData structure
+//     /*
+//     for trade in trading_data.trades {
+//         tables
+//             .create_row("trades", format!("{}:{}", trade.transaction_hash, trade.log_index))
+//             .set("trader_address", &trade.trader)
+//             .set("market_id", &trade.market_id)
+//             .set("trade_type", &trade.trade_type)
+//             .set("amount", &trade.amount)
+//             .set("price", &trade.price)
+//             .set("fee", &trade.fee)
+//             .set("transaction_hash", &trade.transaction_hash)
+//             .set("block_number", trade.block_number)
+//             .set("timestamp", trade.timestamp.as_ref().unwrap().seconds);
+
+//         // Update or insert trader stats
+//         tables
+//             .update_row("traders", &trade.trader)
+//             .set("last_trade_timestamp", trade.timestamp.as_ref().unwrap().seconds)
+//             .set_bigint("total_trades", |current| current + 1);
+//     }
+//     */
+
+//     Ok(tables.to_database_changes())
+// }

@@ -24,7 +24,6 @@ binaries:
     file: ./target/wasm32-unknown-unknown/release/substreams.wasm
 
 modules:
-  # CTF Exchange Events
   - name: map_ctf_exchange_events
     kind: map
     initialBlock: 33605403
@@ -37,33 +36,6 @@ modules:
     output:
       type: proto:contract.v1.CtfExchangeEvents
 
-  # Conditional Tokens Framework Events
-  - name: map_ctf_events
-    kind: map
-    initialBlock: 33605403
-    blockFilter:
-      module: ethcommon:index_events
-      query:
-        string: evt_addr:0x4D97DCd97eC945f40cF65F87097ACe5EA0476045
-    inputs:
-      - source: sf.ethereum.type.v2.Block
-    output:
-      type: proto:contract.v1.CtfEvents
-
-  # USDC Collateral Token Events
-  - name: map_usdc_events
-    kind: map
-    initialBlock: 33605403
-    blockFilter:
-      module: ethcommon:index_events
-      query:
-        string: evt_addr:0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174
-    inputs:
-      - source: sf.ethereum.type.v2.Block
-    output:
-      type: proto:contract.v1.UsdcEvents
-
-  # Combined Trading Data
   - name: map_trading_data
     kind: map
     initialBlock: 33605403
